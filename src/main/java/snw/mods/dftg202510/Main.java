@@ -29,7 +29,7 @@ import snw.rfm.api.game.IGamePlayer;
 import snw.rfm.api.game.IGameTeam;
 import snw.rfm.api.game.hook.global.GlobalGameHooks;
 import snw.rfm.api.game.launch.GameLauncher;
-import snw.rfm.api.task.TaskHandle;
+import snw.rfm.api.task.IBukkitTaskManager;
 import snw.rfm.api.util.hook.HookManager;
 
 import java.security.SecureRandom;
@@ -64,17 +64,7 @@ public final class Main extends JavaPlugin implements Listener {
     private void onGameStart(IGame game) {
         BukkitTask heartbeatTask = getServer().getScheduler().runTaskTimer(this, () -> heartbeat(game), 10L, 10L);
 
-        game.getTaskManager().registerTask(new TaskHandle() {
-            @Override
-            public void cancel() throws IllegalStateException {
-                heartbeatTask.cancel();
-            }
-
-            @Override
-            public boolean isCancelled() {
-                return heartbeatTask.isCancelled();
-            }
-        });
+        ((IBukkitTaskManager) game.getTaskManager()).registerTask(heartbeatTask);
     }
 
     private boolean gameContainsEntity(IGame game, Entity bukkitEntity) {
