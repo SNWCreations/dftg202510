@@ -1,0 +1,23 @@
+name: dftg202510
+version: '1.0.0'
+main: snw.mods.dftg202510.Main
+api-version: '1.20'
+authors: [ SNWCreations ]
+description: The task logic plugin for DFTG game in October 2025.
+depend:
+  - RunForMoney
+commands:
+  rng:
+    description: "Create random number and then display it"
+  rngmax:
+    description: "Set the max bound of the RNG"
+    permission: op
+  rngsum:
+    description: "Get the sum of the stored RNG results and broadcast it"
+    permission: op
+  rngsumlvl:
+    description: "Set the level end of each sum stage"
+    permission: op
+  rngreset:
+    description: "Reset the RNG"
+    permission: op
