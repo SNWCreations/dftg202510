@@ -4,9 +4,7 @@ import org.jetbrains.annotations.Nullable;
 import snw.rfm.api.game.pack.GamePack;
 import snw.rfm.api.game.pack.IGamePackMeta;
 
-import java.io.IOException;
 import java.io.InputStream;
-import java.net.MalformedURLException;
 import java.net.URL;
 
 public enum PlaceholderGamePack implements GamePack {
