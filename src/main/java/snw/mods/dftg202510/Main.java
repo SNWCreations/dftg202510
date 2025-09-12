@@ -62,7 +62,7 @@ public final class Main extends JavaPlugin implements Listener {
     }
 
     private void onGameStart(IGame game) {
-        BukkitTask heartbeatTask = getServer().getScheduler().runTaskTimer(this, () -> heartbeat(game), 10L, 10L);
+        BukkitTask heartbeatTask = getServer().getScheduler().runTaskTimer(this, () -> heartbeat(game), 1L, 1L);
 
         ((IBukkitTaskManager) game.getTaskManager()).registerTask(heartbeatTask);
     }
@@ -78,6 +78,9 @@ public final class Main extends JavaPlugin implements Listener {
     private final Map<UUID, Delayer> heartbeatDelayer = new HashMap<>();
     private void heartbeat(IGame game) {
         for (IGamePlayer alivePlayer : game.getAlivePlayers()) {
+            if (!game.getPlayerAbilities(alivePlayer).isMayBeCaught()) {
+                continue;
+            }
             Player handle = ((IBukkitGamePlayer) alivePlayer).getHandle().orElse(null);
             if (handle != null) {
                 final double detectionRange = 42;
