@@ -87,7 +87,7 @@ public final class Main extends JavaPlugin implements Listener {
                         .filter(it -> it.getType() == EntityType.PLAYER)
                         .filter(it -> gameContainsEntity(game, it))
                         .filter(it -> it.getScoreboardTags().contains(invisibleTag))
-                        .mapToDouble(it -> handle.getLocation().distanceSquared(it.getLocation()))
+                        .mapToDouble(it -> handle.getLocation().distance(it.getLocation()))
                         .min()
                         .orElse(-1);
                 final int maxDist = 42;
