@@ -149,7 +149,9 @@ public final class Main extends JavaPlugin implements Listener {
                 player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, SoundCategory.MASTER, 1, 1);
 
                 getServer().getScheduler().runTaskLater(this, () -> {
-                    player.showTitle(Title.title(Component.empty(), Component.text("你抽到了 " + rn).color(NamedTextColor.GRAY).decorate(TextDecoration.BOLD)));
+                    doForPreStartRunners((wrapped, handle) -> {
+                        player.showTitle(Title.title(Component.empty(), Component.text("抽取结果是 " + rn).color(NamedTextColor.GRAY).decorate(TextDecoration.BOLD)));
+                    });
                 }, 20L * 5);
             }
         }
@@ -205,7 +207,7 @@ public final class Main extends JavaPlugin implements Listener {
             return true;
         }
         doForPreStartRunners((wrapped, handle) -> {
-            handle.showTitle(Title.title(Component.text("抽取结果是...").color(NamedTextColor.RED).decorate(TextDecoration.BOLD), Component.empty()));
+            handle.showTitle(Title.title(Component.text("总和是...").color(NamedTextColor.RED).decorate(TextDecoration.BOLD), Component.empty()));
         });
         getServer().getScheduler().runTaskLater(this, () -> {
             doForPreStartRunners((wrapped, handle) -> {
