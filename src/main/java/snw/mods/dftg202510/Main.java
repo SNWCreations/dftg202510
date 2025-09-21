@@ -84,7 +84,7 @@ public final class Main extends JavaPlugin implements Listener {
             }
             Player handle = ((IBukkitGamePlayer) alivePlayer).getHandle().orElse(null);
             if (handle != null) {
-                final double detectionRange = 42;
+                final double detectionRange = 50;
                 final String invisibleTag = "invisible";
                 double nearest = handle.getNearbyEntities(detectionRange, detectionRange, detectionRange)
                         .stream()
@@ -94,7 +94,7 @@ public final class Main extends JavaPlugin implements Listener {
                         .mapToDouble(it -> handle.getLocation().distance(it.getLocation()))
                         .min()
                         .orElse(-1);
-                final int maxDist = 42;
+                final int maxDist = 50;
                 if (nearest >= 0 && nearest <= maxDist) { // or no result
                     int delay = distanceToDelay(nearest);
                     Delayer delayer = heartbeatDelayer.computeIfAbsent(alivePlayer.getUuid(), k -> new Delayer());
@@ -112,17 +112,14 @@ public final class Main extends JavaPlugin implements Listener {
     private int delay1 = 10;
     private int delay2 = 6;
     private int delay3 = 5;
-    private int delay4 = 4;
 
     private int distanceToDelay(double distance) {
-        if (distance >= 30) {
+        if (distance >= 35) { // [35, 50]
             return delay1;
-        } else if (distance >= 20) {
+        } else if (distance >= 15) { // [15, 35)
             return delay2;
-        } else if (distance >= 10) {
+        } else { // [0, 15)
             return delay3;
-        } else {
-            return delay4;
         }
     }
 
@@ -130,7 +127,6 @@ public final class Main extends JavaPlugin implements Listener {
         delay1 = Integer.parseInt(args[0]);
         delay2 = Integer.parseInt(args[1]);
         delay3 = Integer.parseInt(args[2]);
-        delay4 = Integer.parseInt(args[3]);
         return true;
     }
 
