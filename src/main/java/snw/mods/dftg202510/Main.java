@@ -51,6 +51,7 @@ public final class Main extends JavaPlugin implements Listener {
         Objects.requireNonNull(getCommand("rngreset")).setExecutor(this::rngReset);
         Objects.requireNonNull(getCommand("rngsum")).setExecutor(this::rngSum);
         Objects.requireNonNull(getCommand("rngsumlvl")).setExecutor(this::rngSumLevel);
+        Objects.requireNonNull(getCommand("hbdelay")).setExecutor(this::delay);
         GlobalGameHooks.GAME_STARTING.hook(PlaceholderGamePack.INSTANCE, this::onGameStart);
         getServer().getPluginManager().registerEvents(this, this);
     }
@@ -109,16 +110,29 @@ public final class Main extends JavaPlugin implements Listener {
         }
     }
 
+    private int delay1 = 10;
+    private int delay2 = 6;
+    private int delay3 = 5;
+    private int delay4 = 4;
+
     private int distanceToDelay(double distance) {
         if (distance >= 30) {
-            return 10;
+            return delay1;
         } else if (distance >= 20) {
-            return 6;
+            return delay2;
         } else if (distance >= 10) {
-            return 5;
+            return delay3;
         } else {
-            return 4;
+            return delay4;
         }
+    }
+
+    private boolean delay(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        delay1 = Integer.parseInt(args[0]);
+        delay2 = Integer.parseInt(args[1]);
+        delay3 = Integer.parseInt(args[2]);
+        delay4 = Integer.parseInt(args[3]);
+        return true;
     }
 
     private final Set<UUID> executedRNG = new HashSet<>();

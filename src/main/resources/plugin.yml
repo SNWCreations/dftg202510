@@ -21,3 +21,6 @@ commands:
   rngreset:
     description: "Reset the RNG"
     permission: op
+  hbdelay:
+    description: "Set the heartbeat delay"
+    permission: op
