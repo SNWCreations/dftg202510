@@ -100,8 +100,7 @@ public final class Main extends JavaPlugin implements Listener {
                     Delayer delayer = heartbeatDelayer.computeIfAbsent(alivePlayer.getUuid(), k -> new Delayer());
                     delayer.setDelay(delay);
                     if (delayer.reached()) {
-                        final String soundEvent = "dftg:heartbeat";
-                        handle.playSound(handle.getLocation(), soundEvent, SoundCategory.MASTER, 1, 1);
+                        handle.playSound(handle.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASEDRUM, SoundCategory.MASTER, 1, 1);
                     }
                 } else {
                     heartbeatDelayer.remove(alivePlayer.getUuid());
