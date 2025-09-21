@@ -112,14 +112,17 @@ public final class Main extends JavaPlugin implements Listener {
     private int delay1 = 10;
     private int delay2 = 6;
     private int delay3 = 5;
+    private int delay4 = 4;
 
     private int distanceToDelay(double distance) {
         if (distance >= 35) { // [35, 50]
-            return delay1;
-        } else if (distance >= 15) { // [15, 35)
-            return delay2;
-        } else { // [0, 15)
-            return delay3;
+            return delay1; // 10 tick = 2 times / s
+        } else if (distance >= 24) { // [24, 35)
+            return delay2; // 6 ticks = 3 times / s
+        } else if (distance >= 12) { // [12, 24)
+            return delay3; // 5 ticks = 4 times / s
+        } else { // [0, 12)
+            return delay4; // 4 ticks = 5 times / s
         }
     }
 
@@ -127,6 +130,7 @@ public final class Main extends JavaPlugin implements Listener {
         delay1 = Integer.parseInt(args[0]);
         delay2 = Integer.parseInt(args[1]);
         delay3 = Integer.parseInt(args[2]);
+        delay4 = Integer.parseInt(args[3]);
         return true;
     }
 
