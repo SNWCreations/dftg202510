@@ -86,7 +86,7 @@ public final class Main extends JavaPlugin implements Listener {
             if (handle != null) {
                 final double detectionRange = 42;
                 final String invisibleTag = "invisible";
-                double nearest = handle.getNearbyEntities(detectionRange, 1, detectionRange)
+                double nearest = handle.getNearbyEntities(detectionRange, detectionRange, detectionRange)
                         .stream()
                         .filter(it -> it.getType() == EntityType.PLAYER)
                         .filter(it -> gameContainsEntity(game, it))
