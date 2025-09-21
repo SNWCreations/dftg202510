@@ -7,6 +7,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.title.Title;
+import org.bukkit.GameMode;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
 import org.bukkit.command.Command;
@@ -91,6 +92,7 @@ public final class Main extends JavaPlugin implements Listener {
                         .filter(it -> it.getType() == EntityType.PLAYER)
                         .filter(it -> gameContainsEntity(game, it))
                         .filter(it -> it.getScoreboardTags().contains(invisibleTag))
+                        .filter(it -> ((Player) it).getGameMode() != GameMode.SPECTATOR)
                         .mapToDouble(it -> handle.getLocation().distance(it.getLocation()))
                         .min()
                         .orElse(-1);
